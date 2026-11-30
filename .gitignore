@@ -1,5 +1,6 @@
 **/bin/
 **/build/
+*:Zone.Identifier
 
 # 编译产物
 **/*.out.*
