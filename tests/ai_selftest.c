@@ -15,15 +15,15 @@
 #include <stdatomic.h>
 #include <stdint.h>
 
-#include "core/log.h"
-#include "core/mempool.h"
-#include "core/lock.h"
-#include "net/reactor.h"
-#include "ai/embed.h"
-#include "ai/tinyml.h"
-#include "ai/kb.h"
-#include "ai/ai_backend.h"
-#include "ai/infer_pool.h"
+#include "src/core/log.h"
+#include "src/core/mempool.h"
+#include "src/core/lock.h"
+#include "src/net/reactor.h"
+#include "src/ai/embed.h"
+#include "src/ai/tinyml.h"
+#include "src/ai/kb.h"
+#include "src/ai/ai_backend.h"
+#include "src/ai/infer_pool.h"
 
 static int g_fail = 0;
 static void check(const char *name, int ok, const char *detail)

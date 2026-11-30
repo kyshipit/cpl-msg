@@ -4,9 +4,9 @@
  * 编译：gcc -std=c11 -Wall -Wextra -g -DDEBUG tests/test_dispatch.c src/cmd_dispatch/cmd_dispatch.c src/packet/packet.c src/log/log.c -o test_dispatch
  * 运行：./test_dispatch
  */
-#include "../src/cmd_dispatch/cmd_dispatch.h"
-#include "../src/packet/packet.h"
-#include "../src/log/log.h"
+#include "src/cmd_dispatch/cmd_dispatch.h"
+#include "src/packet/packet.h"
+#include "src/log/log.h"
 #include <stdio.h>
 #include <string.h>
 

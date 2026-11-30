@@ -4,7 +4,7 @@
  * 编译：gcc -std=c11 -Wall -Wextra -g tests/test_packet.c src/packet/packet.c -o test_packet
  * 运行：./test_packet
  */
-#include "../src/packet/packet.h"
+#include "src/packet/packet.h"
 #include <stdio.h>
 #include <stdlib.h>
 

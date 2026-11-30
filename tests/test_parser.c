@@ -4,9 +4,9 @@
  * 编译：gcc -std=c11 -Wall -Wextra -g -DDEBUG tests/test_parser.c src/parser/parser.c src/packet/packet.c src/mempool/mempool.c src/log/log.c -o test_parser
  * 运行：./test_parser
  */
-#include "../src/parser/parser.h"
-#include "../src/log/log.h"
-#include "../src/mempool/mempool.h"
+#include "src/parser/parser.h"
+#include "src/log/log.h"
+#include "src/mempool/mempool.h"
 #include <stdio.h>
 #include <stdlib.h>
 

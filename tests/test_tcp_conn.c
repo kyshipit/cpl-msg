@@ -3,10 +3,10 @@
  * @brief tcp_conn单元测试（模拟fd，这里演示接口调用，真实需要epoll）
  * 编译：gcc -std=c11 -Wall -Wextra -g -DDEBUG tests/test_tcp_conn.c src/tcp_conn/tcp_conn.c src/parser/parser.c src/cmd_dispatch/cmd_dispatch.c src/packet/packet.c src/mempool/mempool.c src/log/log.c -o test_tcp_conn
  */
-#include "../src/tcp_conn/tcp_conn.h"
-#include "../src/cmd_dispatch/cmd_dispatch.h"
-#include "../src/mempool/mempool.h"
-#include "../src/log/log.h"
+#include "src/tcp_conn/tcp_conn.h"
+#include "src/cmd_dispatch/cmd_dispatch.h"
+#include "src/mempool/mempool.h"
+#include "src/log/log.h"
 #include <stdio.h>
 
 static void on_close(struct TcpConn *conn, void *ud)
