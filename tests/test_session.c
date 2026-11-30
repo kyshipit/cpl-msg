@@ -1,5 +1,5 @@
-#include "../src/session/session.h"
-#include "../src/log/log.h"
+#include "src/session/session.h"
+#include "src/log/log.h"
 #include <stdio.h>
 
 int main(void)

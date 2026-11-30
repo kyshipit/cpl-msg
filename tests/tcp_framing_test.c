@@ -12,12 +12,12 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <errno.h>
-#include "net/tcp_conn.h"
-#include "protocol/packet.h"
-#include "protocol/packet_ext.h"
-#include "protocol/parser.h"
-#include "core/mempool.h"
-#include "core/log.h"
+#include "src/net/tcp_conn.h"
+#include "src/protocol/packet.h"
+#include "src/protocol/packet_ext.h"
+#include "src/protocol/parser.h"
+#include "src/core/mempool.h"
+#include "src/core/log.h"
 
 static int g_fail = 0;
 #define CHECK(cond, msg) do { if (cond) { printf("  [PASS] %s\n", msg); } \

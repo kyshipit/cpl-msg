@@ -4,7 +4,7 @@
  * 编译：gcc -std=c11 -Wall -Wextra -g -DDEBUG tests/test_log.c src/log/log.c -o test_log
  * 运行：./test_log
  */
-#include "../src/log/log.h"
+#include "src/log/log.h"
 #include <stdio.h>
 
 int main(void)
