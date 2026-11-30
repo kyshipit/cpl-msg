@@ -89,4 +89,4 @@ bash build.sh
 
 ## 许可证
 
-本项目采用 [MIT](https://choosealicense.com/licenses/mit/) 许可证。
+本项目采用 [MIT](./LICENSE) 许可证。

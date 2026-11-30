@@ -93,4 +93,4 @@ All AI computation runs inside worker threads, reactor only handles IO and dispa
 
 ## License
 
-This project is [MIT](https://choosealicense.com/licenses/mit/) licensed.
+This project is [MIT](./LICENSE) licensed.
