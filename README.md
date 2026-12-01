@@ -7,7 +7,7 @@ Lightweight, embedded-friendly, no external LLM dependency.
 
 ## Features
 - **Transport Layer**
-  - Self-designed binary packet protocol, fixed header validation & endian conversion
+  - Binary packet protocol, fixed header validation & endian conversion
   - Stream segmentation for large payload, fragmented reassembly on client side
   - Robust parser: safe resync logic, avoid parser stall on garbage bytes
   - Non-blocking TCP reactor, isolated eventfd for task notification & shutdown
@@ -79,17 +79,6 @@ All AI computation runs inside worker threads, reactor only handles IO and dispa
 - `CMD_AI_STREAM`: segmented streaming reply
 - `CMD_AI_META`: inference metadata (latency, intent score etc.)
 - `CMD_ERR`: error notification
-
-## Development Notes
-
-- Target: Linux, ready for embedded deployment (RK3588, etc.)
-- Commit convention: follow Conventional Commits
-  - `fix`: stability / crash / race bugfix
-  - `feat`: new capability
-  - `refactor`: internal rewrite without behaviour change
-  - `chore`: build script, docs, config, no runtime change
-- Bisect guarantee: every commit in main branch compiles and passes its own scope test
-
 
 ## License
 

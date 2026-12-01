@@ -1,7 +1,12 @@
 cpl-msg：二进制协议网关 + 规则AI聊天机器人，可渐进扩展 TinyML 推理、向量检索。
 
-> 基于 C11 实现自定义二进制协议网关，采用状态机处理 TCP 粘包，使用函数指针表实现命令分发；自研固定块内存池减少内存碎片；利用柔性数组承载变长包体；集成规则 AI 聊天模块，实现分词、模糊匹配与多轮对话上下文；项目覆盖指针、内存对齐、预处理宏等 C 进阶难点，支持后续接入 TinyML 推理。
-
+> 基于 C11 实现自定义二进制协议网关，采用状态机处理 TCP 粘包，使用函数指针表实现命令分发；固定块内存池减少内存碎片；利用柔性数组承载变长包体；集成规则 AI 聊天模块，实现分词、模糊匹配与多轮对话上下文；项目覆盖指针、内存对齐、预处理宏等 C 进阶难点，支持后续接入 TinyML 推理。
+>
+> - 按**分层**而不是按功能堆文件：协议→解析→内存→日志→AI→网络
+> - TFLite Micro MNIST数字推理（CMD_AI_MNIST）
+> - 简易KNN向量检索、RAG知识库
+> - 多线程版本：_Atomic、_Thread_local
+> - 多连接TCP、简单心跳保活
 
 
 ## 📂 目录
@@ -13,7 +18,7 @@ minimsg-c/
 ├── src/
 │   ├── packet/    协议头定义、序列化/反序列化工具
 │   ├── parser/    状态机粘包解析 + 命令分发（函数指针回调表）
-│   ├── mempool/   自研固定块内存池，所有数据包从这里分配
+│   ├── mempool/   固定块内存池，所有数据包从这里分配
 │   ├── log/       日志：可变参数宏 + _Generic泛型打印
 │   ├── ai/        规则AI：词典、最大正向分词、编辑距离模糊匹配、意图识别
 │   ├── session/   对话上下文链表，保存历史对话
@@ -23,128 +28,13 @@ minimsg-c/
 └── docs/          自查清单
 ```
 
-> 设计理由：
->
-> 1. 按**分层**而不是按功能堆文件：协议→解析→内存→日志→AI→网络
-> 2. tests 独立：每个模块单独可跑，新手可以单独跑 `test_parser` 不用碰网络
-
-
-## ✅ 清单
-- 指针体系：一级指针、二级指针、数组指针、指针数组、函数指针
-- const 多种组合：`const int *` / `int *const` / `const int *const`
-- 结构体、联合体、位域、内存对齐、padding
-- 柔性数组成员 flexible array member
-- C99：指定初始化、复合字面量、inline、restrict、变长参数宏
-- C11：_Static_assert（static_assert）、_Generic泛型选择
-- 存储类、作用域、链接属性：static / extern
-- 内存管理：malloc/free 缺陷、自研固定块内存池、内存泄漏检测、double free防护
-- 预处理：宏、#字符串化、##拼接、条件编译（DEBUG开关）
-- 链表操作：二级指针实现链表增删（对话上下文）
-- 状态机设计、回调分发（函数指针表）
-- 未定义行为意识：边界检查、禁止越界、严格别名、restrict别名约束
-
-> 可选后续扩展（本项目骨架原生支持）
-> - TFLite Micro MNIST手写数字推理（CMD_AI_MNIST）
-> - 简易KNN向量检索、RAG知识库
-> - 多线程版本：_Atomic、_Thread_local
-> - 多连接TCP、简单心跳保活
 
 
 
-```
-## 三、docs/learning_checklist.md
-```markdown
-## 基础语法与C99/C11特性
-- [ ] _Static_assert 编译期断言，校验结构体对齐
-- [ ] _Generic 泛型打印宏，自动识别类型
-- [ ] inline 内联函数，适合小包校验、工具函数
-- [ ] restrict 指针别名限定，拷贝函数优化
-- [ ] 指定初始化、复合字面量构造结构体/数组
-- [ ] 可变参数宏 __VA_ARGS__，# 字符串化、## 拼接
-
-## 指针核心（本项目最大分水岭）
-- [ ] 数组指针 vs 指针数组
-- [ ] 二级指针：链表节点删除、缓冲区截断
-- [ ] 函数指针、函数指针数组做回调分发
-- [ ] const 修饰指针的三种写法区分
-- [ ] 野指针、悬空指针的规避思路
-
-## 内存与结构体
-- [ ] 位域：协议标志位打包
-- [ ] 柔性数组：变长包体，和普通动态数组区别
-- [ ] 结构体padding、内存对齐规则
-- [ ] static：局部静态、文件内静态全局变量
-- [ ] extern：跨文件声明外部接口
-- [ ] 自研内存池：分配、归还、统计、防double free
-
-## 算法与架构思想
-- [ ] 状态机：粘包解析状态流转
-- [ ] 回调分发：解耦协议解析和业务逻辑
-- [ ] 单向链表：二级指针实现上下文增删
-- [ ] 编辑距离：模糊匹配，容错用户输入
-- [ ] 最大正向分词：简单中文分词
-
-## 扩展路线（主线完成后）
-- [ ] TFLite Micro MNIST 推理
-- [ ] 向量库、KNN余弦相似度检索
-- [ ] _Atomic 原子计数、_Thread_local 多线程版本
-```
 
 
-## 五、Makefile（支持 debug、单元测试、分模块编译）
 
-```
-CC = gcc
-STD = -std=c11
-CFLAGS = $(STD) -Wall -Wextra -g -DDEBUG
-LDFLAGS = -pthread
-
-TARGET = minimsg
-
-SRC = src/main.c \
-      src/packet/packet.c \
-      src/parser/parser.c \
-      src/mempool/mempool.c \
-      src/log/log.c \
-      src/ai/ai.c \
-      src/session/session.c \
-      src/net/net.c
-
-# 单元测试目标
-test_packet: tests/test_packet.c src/packet/packet.c src/log/log.c
-	$(CC) $(CFLAGS) $^ -o $@
-
-test_parser: tests/test_parser.c src/packet/packet.c src/parser/parser.c src/log/log.c src/mempool/mempool.c
-	$(CC) $(CFLAGS) $^ -o $@
-
-test_mempool: tests/test_mempool.c src/mempool/mempool.c src/log/log.c
-	$(CC) $(CFLAGS) $^ -o $@
-
-test_ai: tests/test_ai.c src/ai/ai.c src/log/log.c src/session/session.c
-	$(CC) $(CFLAGS) $^ -o $@
-
-all: $(TARGET)
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
-
-clean:
-	rm -f $(TARGET) test_packet test_parser test_mempool test_ai
-```
-
-## 六、开发顺序（和前面阶段对齐，保证循序渐进）
-
-1. 先写 `packet.h / packet.c` + `test_packet.c`，验证结构体、位域、static_assert
-2. 写 `log.h`，实现 `_Generic` 日志宏、可变参数日志（后面所有模块都依赖它）
-3. 写 `mempool` + `test_mempool`，吃透内存池、static、内存统计
-4. 写 `parser` 状态机 + 函数指针分发 + `test_parser`，模拟粘包（核心难点）
-5. 写 `session` 链表（二级指针）
-6. 写 `ai` 规则分词、词典、编辑距离、意图匹配 + `test_ai`
-7. 对接所有模块到 main 的 `--test` 内存测试模式，跑通端到端
-8. 最后开发 `net` TCP 模块，开启 `--server` 模式，nc 交互
-9. 主线全部稳定后，再做扩展：TFLite、向量检索、多线程原子
-
-
-## 7、完整链路汇总
+## 完整链路汇总
 ```
 main()
 └─ service_ctx_init()
